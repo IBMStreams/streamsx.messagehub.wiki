@@ -1,4 +1,4 @@
-This Kafka toolkit will contain two operators to enable faster connectivity to the BlueMix MessageHub service. These operators include: 
+This MessageHub toolkit will contain two operators to enable faster connectivity to the BlueMix MessageHub service. These operators include: 
 
  * **MessageHubConsumer** - this operator is a wrapper around the `KafkaConsumer` operator
  * **MessageHubProducer** - this operator is a wrapper around the `KafkaProducer` operator
