@@ -8,7 +8,7 @@ The following steps should be followed to generate a new release:
  * Run a greenthread test against the **release** (not the toolkit in your git repo)
    1. Extract the generated release in `/tmp`
    1. Pick one of the samples and update the `toolkitPath` variable in `build.gradle` to point to `/tmp/com.ibm.streamsx.messagehub`
-   1. Update the `etc/*.properties` to point to a Kafka cluster
+   1. Set the app config or update the `/etc/messagehub.json` file
    1. Run `gradle build` to build the sample
    1. Run the sample: `streamtool submitjob output/<sample_name>/<sample_name>.sab`
    1. **DELETE** the toolkit from `/tmp`
