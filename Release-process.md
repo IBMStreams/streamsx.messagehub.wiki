@@ -16,4 +16,5 @@ The following steps should be followed to generate a new release:
  * Push `master` and `develop` to Github repo (git push)
  * Push the tag to the Github repo (git push --tags)
  * Generate a release on Github using the pushed tag
+ * Generate SPLDocs
  * DONE!
