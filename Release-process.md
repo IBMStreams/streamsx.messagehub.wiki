@@ -14,7 +14,7 @@ The following steps should be followed to generate a new release:
    1. **DELETE** the toolkit from `/tmp`
  * Merge `release/vX.Y.Z` into *both* `master` and `develop`:
    * `gradle clean`
-   * `git add com.ibm.streamsx.messagehub/info.xml`
+   * `git add com.ibm.streamsx.messagehub/info.xml com.ibm.streamsx.messagehub/build.gradle`
    * `git commit -m "Update version to vX.Y.Z"`
    * `git flow release finish vX.Y.Z`
  * Push `master` and `develop` to Github repo: `git push`
