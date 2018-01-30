@@ -1,4 +1,10 @@
+## Overview
+
+Assumption is using Message Hub operators with credentials stored in a Streams application configuration.
+
 ## Kafka consumer group
+
+**To be verfied**
 
 ### Overview
 
@@ -17,4 +23,16 @@ Message Hub (Kafka) will:
 If a operator/resource `Cx` fails then while the operator is restarting messages in the partition previously assigned to `Cx` will continue to be consumed by Message Hub reassigning the partition to an existing operator `Cy`. When `Cx` recovers Message Hub will reassign partitions.
 
 More operators than partitions can be used (`N > M`) with `M-N` operators being idle until a failure occurs and they get (potentially) reassigned by Message Hub.
+
+### Operator configuration:
+
+#### Multiple copies
+
+* `kafka.properties`: Points to a file containing the Kafka `group.id` with the consumer group.
+
+#### Parameters
+
+* Create an composite containing `MessageHubConsumer` invocation
+* Annotate composite invocation with parallel (e.g. `width=3` to handle 6 partitions).
+
 
