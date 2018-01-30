@@ -26,13 +26,17 @@ More operators than partitions can be used (`N > M`) with `M-N` operators being 
 
 ### Operator configuration:
 
-#### Multiple copies
+#### Parameters
 
 * `kafka.properties`: Points to a file containing the Kafka `group.id` with the consumer group.
 
-#### Parameters
+#### Multiple copies
 
 * Create an composite containing `MessageHubConsumer` invocation
-* Annotate composite invocation with parallel (e.g. `width=3` to handle 6 partitions).
+* Annotate composite invocation with parallel with width `N` (e.g. `width=3` to handle 6 partitions).
+
+or
+
+* Invoke `M` copies of the operator.
 
 
