@@ -1,0 +1,20 @@
+## Kafka consumer group
+
+### Overview
+
+* Multiple `MessageHubConsumer` operators reading from the same topic(s).
+* Continual processing of messages from all partitions even in the face of failures.
+* Messages may be processed by any operator (channel), thus no guarantees that a message with key `Ka` will be always processed by the same state.
+
+### Details
+
+`N` `MessageHubConsumer` operators within a single streams graph (using UDP or manually added to graph) have the same consumer group id (Kafka property `group.id`) accessing `M` partitions where (typically) `N <= M`.
+
+Message Hub (Kafka) will:
+ * automatically assign operators to partitions
+ * reassign partitions during a failure
+
+If a operator/resource `Cx` fails then while the operator is restarting messages in the partition previously assigned to `Cx` will continue to be consumed by Message Hub reassigning the partition to an existing operator `Cy`. When `Cx` recovers Message Hub will reassign partitions.
+
+More operators than partitions can be used (`N > M`) with `M-N` operators being idle until a failure occurs and they get (potentially) reassigned by Message Hub.
+
