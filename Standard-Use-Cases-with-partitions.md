@@ -2,6 +2,26 @@
 
 Assumption is using Message Hub operators with credentials stored in a Streams application configuration.
 
+* **All partitions** - A `MessageHubConsumer` consumes all messages from all partitions in a topic.
+* **Kafka consumer group** - Messages are automatically partitioned across multiple `MessageHubConsumer` invocations with failover support.
+* **Assigned partitions** - TBD
+
+## All partitions
+
+### Overview
+
+* Single `MessageHubConsumer` consumes all messages from a topic regardless of the number of partitions.
+
+### Details
+
+Without a group identifier or partition specification the operator will consume all messages on a topic. No ordering is guaranteed across partitions. 
+
+### Operator configuration:
+
+#### Parameters
+
+**No **assignment of partitions or group identifier is configured through operator parameters or kafka properties.
+
 ## Kafka consumer group
 
 ### Overview
@@ -32,6 +52,8 @@ Invocations of `MessageHubConsumer` should be exlocated from each other (separat
 
 * `kafka.properties`: Points to a file containing the Kafka `group.id` with the consumer group.
 
+**No **assignment of partitions is configured through operator parameters or kafka properties.
+
 #### Multiple copies
 
 * Create an composite containing `MessageHubConsumer` invocation
@@ -40,5 +62,8 @@ Invocations of `MessageHubConsumer` should be exlocated from each other (separat
 or
 
 * Invoke `M` copies of the operator.
+
+## Assigned partitions
+### Overview
 
 
