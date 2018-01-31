@@ -4,8 +4,6 @@ Assumption is using Message Hub operators with credentials stored in a Streams a
 
 ## Kafka consumer group
 
-**To be verfied**
-
 ### Overview
 
 * Multiple `MessageHubConsumer` operators reading from the same topic(s).
@@ -25,6 +23,10 @@ If a operator/resource `Cx` fails then while the operator is restarting messages
 More operators than partitions can be used (`N > M`) with `M-N` operators being idle until a failure occurs and they get (potentially) reassigned by Message Hub.
 
 ### Operator configuration:
+
+#### Config placement
+
+Invocations of `MessageHubConsumer` should be exlocated from each other (separate PEs) to ensure upon failure multiple consumers are not taken out.
 
 #### Parameters
 
