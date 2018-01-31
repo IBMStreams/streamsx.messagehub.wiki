@@ -4,7 +4,7 @@ Assumption is using Message Hub operators with credentials stored in a Streams a
 
 * **All partitions** - A `MessageHubConsumer` consumes all messages from all partitions in a topic.
 * **Kafka consumer group** - Messages are automatically partitioned across multiple `MessageHubConsumer` invocations with failover support.
-* **Assigned partitions** - TBD
+* **Assigned partitions** - Multiple `MessageHubConsumer` invocation with each invocation assigned specific partitions.
 
 ## All partitions
 
@@ -65,5 +65,8 @@ or
 
 ## Assigned partitions
 ### Overview
+* Multiple `MessageHubConsumer` operators reading from the same topic(s).
+* Each operator assigned a specific set of partitions.
+* With keyed partitions guarantee that a key is always processed by the same sub-flow/channel.
 
 
