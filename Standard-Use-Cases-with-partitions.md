@@ -20,7 +20,7 @@ Without a group identifier or partition specification the operator will consume 
 
 #### Parameters
 
-**No **assignment of partitions or group identifier is configured through operator parameters or kafka properties.
+**No** assignment of partitions or group identifier is configured through operator parameters or kafka properties.
 
 ## Kafka consumer group
 
@@ -52,7 +52,7 @@ Invocations of `MessageHubConsumer` should be exlocated from each other (separat
 
 * `kafka.properties`: Points to a file containing the Kafka `group.id` with the consumer group.
 
-**No **assignment of partitions is configured through operator parameters or kafka properties.
+**No** assignment of partitions is configured through operator parameters or kafka properties.
 
 #### Multiple copies
 
