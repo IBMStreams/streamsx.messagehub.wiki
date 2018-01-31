@@ -98,7 +98,7 @@ public composite Reader() {
 }
 ```
 
-Kafka properties file:
+Kafka properties file named `group.properties` and stored in the `etc` folder of the toolkit containing the `Reader` composite:
 ```
 group.id=MyGroup
 ```
