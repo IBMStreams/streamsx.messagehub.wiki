@@ -111,4 +111,29 @@ group.id=MyGroup
 ### Details
 Each operator is uniquely assigned a subset of the topic's partitions, so that all partitions are covered by the set of operators reasoning.
 
+##### Example
+
+Example with a two topic partitions and a dedicated (assigned) `MessageHubConsumer` operator for each partition.
+```
+public composite Part() {
+graph
+   @parallel(width=2)
+   () as G = PartReader() {
+   config placement: partitionExlocation("a");
+   }
+}
+
+public composite PartReader() {
+  graph
+   stream<rstring jsonString> Msgs = MessageHubConsumer() {
+   param
+       topic: 'PT';
+       partition: getChannel();
+       outputMessageAttributeName: "jsonString";
+   }
+
+   () as X = Custom(Msgs) {
+   } 
+}
+```
 
