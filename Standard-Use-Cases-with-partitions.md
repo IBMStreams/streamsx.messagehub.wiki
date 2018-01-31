@@ -205,3 +205,30 @@ public composite PartReader() {
 }
 ```
 
+Example with six partitions and three operators taking two partitions each using UDP.
+
+Note code is brittle to changes to number of partitions and parallel width:
+* two partitions must be specified by separate expressions, so `Part2Reader` only subscribes to two partitions so changing the width of the parallel region will break the code.
+* odd number of partitions will break
+```
+public composite Part6() {
+graph
+   @parallel(width=3)
+   () as G = Part2Reader() {
+   config placement: partitionExlocation("a");
+   }
+}
+
+public composite Part2Reader() {
+  graph
+   stream<Json> Msgs = MessageHubConsumer() {
+   param
+       topic: 'PT6';
+       partition: getChannel(), getChannel() + (getMaxChannels()/2);
+       outputMessageAttributeName: "jsonString";
+   }
+
+   () as X = Custom(Msgs) {
+   } 
+}
+```
