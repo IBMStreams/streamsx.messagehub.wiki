@@ -128,9 +128,32 @@ group.id=MyGroup
 ### Details
 Each operator is uniquely assigned a subset of the topic's partitions, so that all partitions are covered by the set of operators reasoning.
 
+### Operator configuration:
+
+#### Parameters
+
+* `partition` - Set to the specific partition to monitor
+    * With manual invocation of multiple operators partitions are explicitly defined, e.g. `partition: 1,2;`
+    * With UDP `getChannel()` can be used, e.g. simple case of 1-1 channel to partition: `partition: getChannel();`
+
+
+**No** assignment of group identifier is configured through operator parameters or kafka properties.
+
+#### Multiple copies
+
+* Create an composite containing `MessageHubConsumer` invocation
+* Set `partition` operator parameter based upon `getChannel()`
+* Annotate composite invocation with parallel with width `N` (e.g. `width=6` to handle 6 partitions).
+
+or
+
+* Invoke `M` copies of the operator.
+* Set `partition` operator parameter for each operator so that all partitions are consumed once and once only by the M operators.
+
 ##### Example
 
 Example with a two topic partitions and a dedicated (assigned) `MessageHubConsumer` operator for each partition.
+
 ```
 public composite Part() {
 graph
