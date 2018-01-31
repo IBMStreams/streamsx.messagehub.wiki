@@ -6,7 +6,7 @@ Assumptions:
 
 There are three standard use patterns for Streams and Message Hub.
 
-* **All partitions** - A `MessageHubConsumer` consumes all messages from all partitions in a topic.
+* **All partitions** - A single `MessageHubConsumer` invocation consumes all messages from all partitions in a topic.
 * **Kafka consumer group** - Messages are automatically partitioned across multiple `MessageHubConsumer` invocations with failover support.
 * **Assigned partitions** - Multiple `MessageHubConsumer` invocation with each invocation assigned specific partitions.
 
