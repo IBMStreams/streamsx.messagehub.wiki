@@ -68,5 +68,7 @@ or
 * Multiple `MessageHubConsumer` operators reading from the same topic(s).
 * Each operator assigned a specific set of partitions.
 * With keyed partitions guarantee that a key is always processed by the same sub-flow/channel.
+### Details
+Each operator is uniquely assigned a subset of the topic's partitions, so that all partitions are covered by the set of operators reasoning.
 
 
