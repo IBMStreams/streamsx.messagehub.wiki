@@ -53,7 +53,7 @@ Message Hub (Kafka) will:
 
 If a operator/resource `Cx` fails then while the operator is restarting messages in the partition previously assigned to `Cx` will continue to be consumed by Message Hub reassigning the partition to an existing operator `Cy`. When `Cx` recovers Message Hub will reassign partitions.
 
-More operators than partitions can be used (`N > M`) with `M-N` operators being idle until a failure occurs and they get (potentially) reassigned by Message Hub.
+More operators than partitions can be used (`N > M`) with `N-M` operators being idle until a failure occurs and they get (potentially) reassigned by Message Hub.
 
 Examples with six partitions:
 * Three operators:
