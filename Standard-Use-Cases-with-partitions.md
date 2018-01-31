@@ -20,6 +20,12 @@ There are three standard use patterns for Streams and Message Hub.
 
 Without a group identifier or partition specification the operator will consume all messages on a topic. No ordering is guaranteed across partitions. 
 
+### Pros/Cons
+
+* **Pro**: Simple.
+* **Con**: Volume limited by single operator reading messages from all partitions. 
+* **Con**: Delay in recovering from failure governed by operator restart time.
+
 ### Operator configuration:
 
 #### Parameters
@@ -42,6 +48,14 @@ Without a group identifier or partition specification the operator will consume 
 * Multiple `MessageHubConsumer` operators reading from the same topic(s).
 * Continual processing of messages from all partitions even in the face of failures.
 * Messages may be processed by any operator (channel), thus no guarantees that a message with key `Ka` will be always processed by the same state.
+
+### Pros/Cons
+
+* **Pro**: High volume by having multiple operators reading messages in parallel from partitions. 
+* **Pro**: Minimum delay in recovering from failure - partition reassigned to active operator rather than waiting for restart.
+* **Pro**: No manual assignment of partitions, any number of operators will always correctly read all messages. 
+* **Con**: Keyed messages may be handled by any operator after failure and reassignment.
+    * Workaround by repartitioning by key in Streams application with abutting parallel region.
 
 ### Details
 
@@ -105,7 +119,7 @@ graph
 
 public composite Reader() {
   graph
-   stream<rstring jsonString> Msgs = MessageHubConsumer() {
+   stream<Json> Msgs = MessageHubConsumer() {
    param
        topic: 'PT';
        outputMessageAttributeName: "jsonString";
@@ -129,6 +143,18 @@ group.id=MyGroup
 * With keyed partitions guarantee that a key is always processed by the same sub-flow/channel.
 ### Details
 Each operator is uniquely assigned a subset of the topic's partitions, so that all partitions are covered by the set of operators reasoning.
+
+### Pros/Cons
+
+* **Pro**: High volume by having multiple operators reading messages in parallel from partitions.
+* **Pro**: Keyed messages consistently processed by the same source operator and downstream flow (channel in UDP) so for example can build up state for single customer (key) in single channel.
+* **Con**: Need to manually assign partitions:
+   * Potential to configure and miss partitions leading to missing data
+   * Only 1-1 is a simple case
+   * Need to refactor SPL code if using UDP and not 1-1 (e.g. with 12 partitions code for 6 operators is different to 4).
+   * Changing width on UDP region might break application (missed messages).
+* **Con**: Delay in recovering from failure governed by operator restart time.
+
 
 ### Operator configuration:
 
@@ -167,7 +193,7 @@ graph
 
 public composite PartReader() {
   graph
-   stream<rstring jsonString> Msgs = MessageHubConsumer() {
+   stream<Json> Msgs = MessageHubConsumer() {
    param
        topic: 'PT';
        partition: getChannel();
