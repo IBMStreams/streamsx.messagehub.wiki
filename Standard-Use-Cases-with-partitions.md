@@ -53,6 +53,23 @@ If a operator/resource `Cx` fails then while the operator is restarting messages
 
 More operators than partitions can be used (`N > M`) with `M-N` operators being idle until a failure occurs and they get (potentially) reassigned by Message Hub.
 
+Examples with six partitions:
+* Three operators:
+  * each will pickup 2 partitions (1/3 messages assuming even distribution) during normal operation
+  * upon a failure of an operator:
+     * then the six partitions will be distributed across the remaining two operators, each with three.
+     * once the operator restarts partitions will again be distributed across the three operators.
+* Six operators:
+  * each will pickup 1 partition (1/6 messages assuming even distribution) during normal operation
+  * upon a failure of an operator:
+     * then the six partitions will be distributed across the remaining five operators, one operator will have two partitions, the others one.
+     * once the operator restarts partitions will again be distributed across the six operators, with one partition each.
+* Seven operators:
+  * six operators will pick up a partition each, one operator will be idle.
+  * upon a failure of an operator processing messages:
+     * The idle operator will pick up the partition for the failed operator.
+     * when the operator restarts it will remain idle as the next operator to pick up a failure.
+
 ### Operator configuration:
 
 #### Config placement
