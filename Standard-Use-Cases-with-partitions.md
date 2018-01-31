@@ -1,6 +1,8 @@
 ## Overview
 
-Assumption is using Message Hub operators with credentials stored in a Streams application configuration.
+Assumptions:
+* using Message Hub operators with credentials stored in a Streams application configuration.
+* Subscribing to a single topic with a JSON message.
 
 * **All partitions** - A `MessageHubConsumer` consumes all messages from all partitions in a topic.
 * **Kafka consumer group** - Messages are automatically partitioned across multiple `MessageHubConsumer` invocations with failover support.
@@ -21,6 +23,15 @@ Without a group identifier or partition specification the operator will consume 
 #### Parameters
 
 **No** assignment of partitions or group identifier is configured through operator parameters or kafka properties.
+
+#### Example
+```
+   stream<Json> Msgs = MessageHubConsumer() {
+   param
+       topic: 'PT';
+       outputMessageAttributeName: 'jsonString';
+   }
+```
 
 ## Kafka consumer group
 
@@ -62,6 +73,35 @@ Invocations of `MessageHubConsumer` should be exlocated from each other (separat
 or
 
 * Invoke `M` copies of the operator.
+
+#### Example
+```
+public composite Group() {
+graph
+   @parallel(width=3)
+   () as G = Reader() {
+   config placement: partitionExlocation("a");
+   }
+}
+
+public composite Reader() {
+  graph
+   stream<rstring jsonString> Msgs = MessageHubConsumer() {
+   param
+       topic: 'PT';
+       outputMessageAttributeName: "jsonString";
+       propertiesFile: getThisToolkitDir() + "/etc/group.properties";
+   }
+
+   () as X = Custom(Msgs) {
+   } 
+}
+```
+
+Kafka properties file:
+```
+group.id=MyGroup
+```
 
 ## Assigned partitions
 ### Overview
