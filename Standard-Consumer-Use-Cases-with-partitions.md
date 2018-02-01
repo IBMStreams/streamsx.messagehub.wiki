@@ -170,6 +170,14 @@ Each operator is uniquely assigned a subset of the topic's partitions, so that a
    * Changing width on UDP region might break application (missed messages).
 * **Con**: Delay in recovering from failure governed by operator restart time.
 
+### Guaranteed processing
+
+* Consistent region: Supported.
+* Checkpointing: Not supported (?).
+
+At least once processing.
+
+TODO/Question: Must each operator be in its own region or can a single region be setup with all source operators?
 
 ### Operator configuration:
 
