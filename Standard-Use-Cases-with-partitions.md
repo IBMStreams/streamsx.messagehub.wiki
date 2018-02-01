@@ -4,7 +4,7 @@ Assumptions:
 * using Message Hub operators with credentials stored in a Streams application configuration.
 * Subscribing to a single topic with a JSON message.
 
-There are three standard use patterns for Streams and Message Hub.
+There are three standard use patterns for Streams reading from Message Hub.
 
 * **All partitions** - A single `MessageHubConsumer` invocation consumes all messages from all partitions in a topic.
 * **Kafka consumer group** - Messages are automatically partitioned across multiple `MessageHubConsumer` invocations with failover support.
