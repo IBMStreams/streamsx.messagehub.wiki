@@ -26,6 +26,14 @@ Without a group identifier or partition specification the operator will consume 
 * **Con**: Volume limited by single operator reading messages from all partitions. 
 * **Con**: Delay in recovering from failure governed by operator restart time.
 
+### Guaranteed processing
+
+* Consistent region: Supported. (as partitions can jump around operators, so consistent offsets could not be saved per operator).
+* Checkpointing: Not supported (?).
+
+At least once processing of messages.
+ * TODO/Question: How does `startPosition` factor into this?
+
 ### Operator configuration:
 
 #### Parameters
@@ -56,6 +64,13 @@ Without a group identifier or partition specification the operator will consume 
 * **Pro**: No manual assignment of partitions, any number of operators will always correctly read all messages. 
 * **Con**: Keyed messages may be handled by any operator after failure and reassignment.
     * Workaround by repartitioning by key in Streams application with abutting parallel region.
+
+### Guaranteed processing
+
+* Consistent region: Not supported. (as partitions can jump around operators, so consistent offsets could not be saved per operator).
+* Checkpointing: Not supported (?).
+
+Maintains continual processing of messages but after failure of an operator (or its PE/resource) processing of in-flight messages may be lost. So high-performance with potential to lose data.
 
 ### Details
 
