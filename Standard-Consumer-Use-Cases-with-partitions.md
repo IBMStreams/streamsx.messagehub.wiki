@@ -28,7 +28,7 @@ Without a group identifier or partition specification the operator will consume 
 
 ### Guaranteed processing
 
-* Consistent region: Supported. (as partitions can jump around operators, so consistent offsets could not be saved per operator).
+* Consistent region: Supported.
 * Checkpointing: Not supported (?).
 
 At least once processing of messages.
