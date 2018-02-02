@@ -177,7 +177,15 @@ Each operator is uniquely assigned a subset of the topic's partitions, so that a
 
 At least once processing.
 
-TODO/Question: Must each operator be in its own region or can a single region be setup with all source operators?
+With periodic consistent region and UDP:
+ * region per channel - reachability of `MessageHubConsumer` operators is limited to the channel.
+ * single region - reachability of `MessageHubConsumer` operators is a single region, i.e. there is downstream processing after the parallel region that joins the outputs.
+
+With operator driven (`MessageHubConsumer` parameter triggerCount) and UDP:
+ * region per channel - reachability of `MessageHubConsumer` operators is limited to the channel.
+(single region is not supported as only a single source operator can drive the region, and in a UDP setting all source operators have the same configuraton). 
+
+With manual invocation (e.g. explicitly invoke six operators with their own unique partition(s)) then any consistent region setup can be created, subject to the limitation of a region can only have a single source in operator driven. 
 
 ### Operator configuration:
 
