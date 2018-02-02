@@ -247,7 +247,7 @@ public composite Part2Reader() {
    stream<Json> Msgs = MessageHubConsumer() {
    param
        topic: 'PT6';
-       partition: getChannel(), getChannel() + (getMaxChannels()/2);
+       partition: getChannel(), getChannel() + getMaxChannels());
        outputMessageAttributeName: "jsonString";
    }
 
